@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Restricted | Region Block Notice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0B0F19;
+            --card-bg: rgba(22, 28, 45, 0.85);
+            --border-red: #EF4444;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-red: #DC2626;
+            --badge-bg: rgba(239, 68, 68, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.15) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: var(--card-bg);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 24px;
+            padding: 40px 32px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(220, 38, 38, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #DC2626, #EF4444, #F87171, #DC2626);
+        }
+
+        .shield-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: var(--badge-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            font-size: 38px;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 20px;
+            color: #FCA5A5;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.3;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        p.description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .domain-box {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px dashed rgba(239, 68, 68, 0.35);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .domain-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .domain-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #F87171;
+            font-weight: 600;
+        }
+
+        .info-grid {
+            text-align: left;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-item {
+            margin-bottom: 12px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-detail {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding-left: 20px;
+        }
+
+        .action-button {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+        }
+
+        .action-button:hover {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: #64748B;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="shield-icon">🛡️</div>
+        
+        <div class="tag-badge">
+            ⚠️ Official Compliance Notice
+        </div>
+
+        <h1>Website Access Restricted</h1>
+
+        <p class="description">
+            Access to this website has been restricted in your region pursuant to statutory directives and digital governance regulatory policies issued by the national communications authority.
+        </p>
+
+        <div class="domain-box">
+            <span class="domain-label">Target Hostname</span>
+            <span class="domain-name" id="blocked-domain">Restricted Site</span>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-title">📋 Statutory Legal Compliance</div>
+                <div class="info-detail">This URL is listed under enforced regional domain restrictions in accordance with public safety and cybersecurity mandates.</div>
+            </div>
+            <div class="info-item" style="margin-top: 14px;">
+                <div class="info-title">🌐 Why am I seeing this page?</div>
+                <div class="info-detail">Your network provider has applied regional filtering rules for this domain. Content rendering for this website is prohibited in your current jurisdiction.</div>
+            </div>
+        </div>
+
+        <a href="https://www.google.com" class="action-button">Return to Safe Search (Google)</a>
+
+        <div class="footer-note">
+            Reference ID: REG-BLK-2026-GOVT-DIRECTIVE | Regional Cyber Safety Network
+        </div>
+    </div>
+
+    <script>
+        // Parses URL parameters dynamically (e.g. ?domain=wordpress.com)
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const domainParam = urlParams.get('domain') || urlParams.get('site') || urlParams.get('url');
+            const domainElement = document.getElementById('blocked-domain');
+            
+            if (domainParam) {
+                let cleanDomain = domainParam.trim().toLowerCase()
+                    .replace(/^https?:\/\//, '')
+                    .replace(/\/.*$/, '');
+                domainElement.textContent = cleanDomain;
+            } else {
+                domainElement.textContent = window.location.hostname || "Restricted Site";
+            }
+        })();
+    </script>
+</body>
+</html>
